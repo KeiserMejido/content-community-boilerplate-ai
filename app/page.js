@@ -9,7 +9,10 @@ export default function Home() {
   return (
     <main className="construction-container">
       <ConfettiEffect />
-      <section className="construction-card" aria-labelledby="construction-title">
+      <section
+        className="construction-card"
+        aria-labelledby="construction-title"
+      >
         <span className="status-badge">Em breve</span>
         <h1 id="construction-title">Página em Construção</h1>
         <p>

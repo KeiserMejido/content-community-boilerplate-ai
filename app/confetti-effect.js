@@ -1,23 +1,39 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const Confetti = dynamic(() => import("react-confetti"), {
   ssr: false,
 });
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return true;
+}
+
 export default function ConfettiEffect() {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isActive, setIsActive] = useState(true);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
 
   useEffect(() => {
-    if (!isActive) {
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIsActive(false);
+    if (!isActive || prefersReducedMotion) {
       return;
     }
 
@@ -31,9 +47,14 @@ export default function ConfettiEffect() {
     updateSize();
     window.addEventListener("resize", updateSize, { passive: true });
     return () => window.removeEventListener("resize", updateSize);
-  }, [isActive]);
+  }, [isActive, prefersReducedMotion]);
 
-  if (!isActive || dimensions.width === 0 || dimensions.height === 0) {
+  if (
+    !isActive ||
+    prefersReducedMotion ||
+    dimensions.width === 0 ||
+    dimensions.height === 0
+  ) {
     return null;
   }
 
