@@ -1,4 +1,4 @@
-name: Lint & Format Check
+name: CI
 
 on:
   pull_request:
@@ -51,3 +51,22 @@ jobs:
 
       - name: Check Prettier formatting
         run: npm run format:check
+
+  vitest:
+    name: Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run build and tests
+        run: npm test
