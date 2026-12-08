@@ -52,8 +52,8 @@ jobs:
       - name: Check Prettier formatting
         run: npm run format:check
 
-  test:
-    name: Test
+  vitest:
+    name: Vitest
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
