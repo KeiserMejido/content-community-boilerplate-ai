@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 export default function Home() {
-const   badFormatting = 'prettier-will-fail'
+  const badFormatting = "prettier-will-fail";
   return (
     <main className="construction-container">
       <ConfettiEffect />
