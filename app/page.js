@@ -6,7 +6,6 @@ export const metadata = {
 };
 
 export default function Home() {
-  const badFormatting = "prettier-will-fail";
   return (
     <main className="construction-container">
       <ConfettiEffect />
@@ -15,7 +14,7 @@ export default function Home() {
         aria-labelledby="construction-title"
       >
         <span className="status-badge">Em breve</span>
-        <h1 id="construction-title">Página em Construção "teste"</h1>
+        <h1 id="construction-title">Página em Construção</h1>
         <p>
           Estamos construindo um novo espaço para compartilhar conhecimento,
           debater ideias e fortalecer a comunidade.
